@@ -2838,8 +2838,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatingBarsSpawner
   spawnPoint: {fileID: 733258537}
   rotatingBarsPrefab: {fileID: 1464281308367059060, guid: 82cddc6b94c8e4e448e026466c2b59b8, type: 3}
-  spawnInterval: 18
-  initialDelay: 8
+  spawnInterval: 7
+  initialDelay: 5
 --- !u!54 &1172281110
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3852,9 +3852,10 @@ MonoBehaviour:
   hudController: {fileID: 94063815}
   attackMinigame: {fileID: 94063816}
   breakoutMinigame: {fileID: 94063817}
+  memoryMinigame: {fileID: 5674734029490929982}
   fallingSpawner: {fileID: 1172281107}
   crossingSpawner: {fileID: 1172281108}
-  survivalDuration: 3
+  survivalDuration: 10
   chooseRandomMinigame: 0
 --- !u!1001 &2102470112
 PrefabInstance:
@@ -4084,6 +4085,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1172281106}
     - target: {fileID: 3710050172176513154, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4185,6 +4190,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+--- !u!114 &5674734029490929982 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+  m_PrefabInstance: {fileID: 5674734029490929981}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5f54abecf8424d7db4c09f785bb0266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryMinigameController
 --- !u!1001 &6663373829120507225
 PrefabInstance:
   m_ObjectHideFlags: 0

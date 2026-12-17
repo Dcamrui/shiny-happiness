@@ -79,14 +79,14 @@ MonoBehaviour:
   leftBar: {fileID: 2567710151484773674}
   rightBar: {fileID: 7810799656175631150}
   riseHeight: 1.5
-  riseDuration: 1.2
+  riseDuration: 0.5
   barHeight: 0.45
-  extensionDuration: 1.2
+  extensionDuration: 0.5
   halfLength: 10
   barThickness: 0.25
   barDepth: 0.35
-  rotationSpeed: 100
-  rotations: 5
+  rotationSpeed: 75
+  rotations: 1
   damage: 1
 --- !u!1 &7200600386962086149
 GameObject:

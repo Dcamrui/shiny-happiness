@@ -20,6 +20,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AttackMinigameController attackMinigame;
     [SerializeField] private BreakoutMinigameController breakoutMinigame;
 
+    [SerializeField] private MemoryMinigameController memoryMinigame;
+
+    [SerializeField] private ColorMinigameController colorMinigame;
+
+    private int selectedMinigame = -1;
+
     [Header("Projectile Spawners")]
     [SerializeField] private FallingProjectileSpawner fallingSpawner;
     [SerializeField] private CrossingProjectileSpawner crossingSpawner;
@@ -113,31 +119,33 @@ public class GameManager : MonoBehaviour
         // Elegir el minijuego.
         if (chooseRandomMinigame)
         {
-            breakoutSelected = Random.value < 0.5f;
+            selectedMinigame = Random.Range(0, 4);
         }
         else
         {
-            // Alternar entre los dos minijuegos.
-            breakoutSelected = !breakoutSelected;
+            selectedMinigame = (selectedMinigame + 1) % 4;
         }
 
-        if (breakoutSelected && breakoutMinigame != null)
+        switch (selectedMinigame)
         {
-            Debug.Log("Minijuego seleccionado: BREAKOUT");
+            case 0:
+                Debug.Log("Minijuego seleccionado: OBJETIVOS");
+                attackMinigame.StartMinigame(EndAttackPhase);
+                break;
 
-            breakoutMinigame.StartMinigame(EndAttackPhase);
-        }
-        else if (attackMinigame != null)
-        {
-            Debug.Log("Minijuego seleccionado: OBJETIVOS");
+            case 1:
+                Debug.Log("Minijuego seleccionado: BREAKOUT");
+                breakoutMinigame.StartMinigame(EndAttackPhase);
+                break;
 
-            attackMinigame.StartMinigame(EndAttackPhase);
-        }
-        else
-        {
-            Debug.LogWarning("No hay ningún minijuego disponible.");
-
-            StartSurvivalPhase();
+            case 2:
+                Debug.Log("Minijuego seleccionado: MEMORY");
+                memoryMinigame.StartMinigame(EndAttackPhase);
+                break;
+            case 3:
+                Debug.Log("Minijuego seleccionado: COLORES");
+                colorMinigame.StartMinigame(EndAttackPhase);
+                break;
         }
     }
 
@@ -172,6 +180,8 @@ public class GameManager : MonoBehaviour
 
         attackMinigame.CancelMinigame();
         breakoutMinigame.CancelMinigame();
+        memoryMinigame.CancelMinigame();
+        colorMinigame.CancelMinigame();
 
         hudController.SetPhaseText("GAME OVER");
 
@@ -190,6 +200,8 @@ public class GameManager : MonoBehaviour
 
         attackMinigame.CancelMinigame();
         breakoutMinigame.CancelMinigame();
+        memoryMinigame.CancelMinigame();
+        colorMinigame.CancelMinigame();
 
         hudController.SetPhaseText("¡VICTORIA!");
 

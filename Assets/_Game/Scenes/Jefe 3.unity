@@ -360,6 +360,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1172281106}
     - target: {fileID: 3710050172176513154, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -456,11 +460,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameHUD
       objectReference: {fileID: 0}
+    - target: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1172281106}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+--- !u!114 &231041099 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+  m_PrefabInstance: {fileID: 231041098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5f54abecf8424d7db4c09f785bb0266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryMinigameController
 --- !u!1001 &271346897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2991,6 +3010,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e30887e59a130e4782e777ad80060ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameHUDController
+--- !u!114 &1947122051 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+  m_PrefabInstance: {fileID: 231041098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60be4054c708f484d9a82ea9ef0cf27d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorMinigameController
 --- !u!1 &2034463420
 GameObject:
   m_ObjectHideFlags: 0
@@ -3041,10 +3071,12 @@ MonoBehaviour:
   hudController: {fileID: 1947122050}
   attackMinigame: {fileID: 1947122049}
   breakoutMinigame: {fileID: 1947122048}
+  memoryMinigame: {fileID: 231041099}
+  colorMinigame: {fileID: 1947122051}
   fallingSpawner: {fileID: 1172281107}
   crossingSpawner: {fileID: 1172281109}
-  survivalDuration: 5
-  chooseRandomMinigame: 0
+  survivalDuration: 10
+  chooseRandomMinigame: 1
 --- !u!1001 &2038308667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3211,8 +3243,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
   minX: -5.5
-  maxX: 5.5
-  minZ: -3
+  maxX: 6
+  minZ: -5
   maxZ: 3
   cameraTransform: {fileID: 742867088}
   jumpHeight: 2

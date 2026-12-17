@@ -1,4 +1,4 @@
-
+using System.Collections;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -56,8 +56,8 @@ public class BreakoutMinigameController : MonoBehaviour
     [SerializeField] private float targetAppearanceDelay = 1f;
 
     [Header("Target Health")]
-    [SerializeField] private int targetInitialHits = 3;
-    [SerializeField] private int enemyDamage = 25;
+    [SerializeField] private int targetInitialHits = 5;
+    [SerializeField] private int enemyDamage = 10;
 
     private readonly List<RectTransform> remainingBlocks =
         new List<RectTransform>();
@@ -96,12 +96,42 @@ public class BreakoutMinigameController : MonoBehaviour
     private float BottomLimit =>
         playArea.rect.yMin - ballRadius;
 
+    [Header("Target Impact Animation")]
+    [SerializeField] private float targetImpactScale = 1.5f;
+    [SerializeField] private float targetImpactDuration = 0.3f;
+
+    private Vector3 originalTargetScale;
+    private Coroutine targetImpactCoroutine;
+
+    private IEnumerator AnimateTargetImpact()
+    {
+        target.localScale = originalTargetScale * targetImpactScale;
+
+        float elapsed = 0f;
+
+        while (elapsed < targetImpactDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            target.localScale = Vector3.Lerp(
+                originalTargetScale * targetImpactScale,
+                originalTargetScale,
+                elapsed / targetImpactDuration
+            );
+
+            yield return null;
+        }
+
+        target.localScale = originalTargetScale;
+        targetImpactCoroutine = null;
+    }
     // --------------------------------------------------
     // INICIO
     // --------------------------------------------------
 
     private void Awake()
     {
+        originalTargetScale = target.localScale;
         if (breakoutPanel != null)
             breakoutPanel.SetActive(false);
 
@@ -423,6 +453,20 @@ public class BreakoutMinigameController : MonoBehaviour
 
         targetHits = Mathf.Max(0, targetHits - 1);
 
+        if (targetImpactCoroutine != null)
+        {
+            StopCoroutine(targetImpactCoroutine);
+        }
+
+        targetImpactCoroutine = StartCoroutine(
+            AnimateTargetImpact()
+        );
+
+        if (enemyHealth != null)
+        {
+            enemyHealth.TakeDamage(enemyDamage);
+        }
+
         // Calcular dirección de rebote.
         Vector2 normal = (
             ballPosition - target.anchoredPosition
@@ -457,6 +501,13 @@ public class BreakoutMinigameController : MonoBehaviour
 
     private void ResetTarget()
     {
+        if (targetImpactCoroutine != null)
+        {
+            StopCoroutine(targetImpactCoroutine);
+            targetImpactCoroutine = null;
+        }
+
+        target.localScale = originalTargetScale;
         targetHits = Mathf.Max(1, targetInitialHits);
 
         targetCanBeHit = true;
@@ -724,9 +775,6 @@ public class BreakoutMinigameController : MonoBehaviour
         if (targetDestroyed)
         {
             Debug.Log("¡Objetivo destruido!");
-
-            if (enemyHealth != null)
-                enemyHealth.TakeDamage(enemyDamage);
         }
         else
         {

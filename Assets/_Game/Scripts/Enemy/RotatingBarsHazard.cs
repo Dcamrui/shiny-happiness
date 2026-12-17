@@ -30,8 +30,6 @@ public class RotatingBarsHazard : MonoBehaviour
     private BoxCollider leftCollider;
     private BoxCollider rightCollider;
 
-    private bool playerAlreadyHit;
-
     private void Start()
     {
         Rigidbody rb = GetComponent<Rigidbody>();
@@ -164,7 +162,7 @@ public class RotatingBarsHazard : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (playerAlreadyHit || !other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
             return;
 
         PlayerHealth playerHealth =
@@ -179,7 +177,6 @@ public class RotatingBarsHazard : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(damage);
-            playerAlreadyHit = true;
 
             Debug.Log("Jugador alcanzado por las barras giratorias.");
         }
