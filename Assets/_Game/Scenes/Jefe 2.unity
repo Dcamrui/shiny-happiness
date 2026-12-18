@@ -3853,10 +3853,12 @@ MonoBehaviour:
   attackMinigame: {fileID: 94063816}
   breakoutMinigame: {fileID: 94063817}
   memoryMinigame: {fileID: 5674734029490929982}
+  colorMinigame: {fileID: 5674734029490929983}
+  movingTargetMinigame: {fileID: 0}
   fallingSpawner: {fileID: 1172281107}
   crossingSpawner: {fileID: 1172281108}
-  survivalDuration: 10
-  chooseRandomMinigame: 0
+  survivalDuration: 15
+  chooseRandomMinigame: 1
 --- !u!1001 &2102470112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4086,9 +4088,61 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: backSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: db1f49bac142e9f40a9f10efa39f57bd, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: enemyHealth
       value: 
       objectReference: {fileID: 1172281106}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: damagePerPair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: frontSprites.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 30f5556403f88034bb9360c289150eb1, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 4fe4120368f88884c8760f5dd3db9a26, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 1b967d68298129448a616d2112a8c8ac, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[3]'
+      value: 
+      objectReference: {fileID: 21300000, guid: eebb223b9565d1c47bc894477f78d7a2, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[4]'
+      value: 
+      objectReference: {fileID: 21300000, guid: a90b43f9e98c28b498bc3686649ba68b, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[5]'
+      value: 
+      objectReference: {fileID: 21300000, guid: be1b3ccb70d51874aab5a1cabdab4395, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[6]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 30f5556403f88034bb9360c289150eb1, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[7]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 4fe4120368f88884c8760f5dd3db9a26, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[8]'
+      value: 
+      objectReference: {fileID: 21300000, guid: a4e43c6aeed2d1c41b7197e45239e98d, type: 3}
+    - target: {fileID: 282011289817063921, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: 'frontSprites.Array.data[9]'
+      value: 
+      objectReference: {fileID: 21300000, guid: a90b43f9e98c28b498bc3686649ba68b, type: 3}
     - target: {fileID: 3710050172176513154, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4181,9 +4235,37 @@ PrefabInstance:
       propertyPath: enemyHealth
       value: 
       objectReference: {fileID: 1172281106}
+    - target: {fileID: 4892437007363996798, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: damagePerTarget
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6309766665233183135, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: m_Name
       value: GameHUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601956693905168127, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: enemyDamage
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601956693905168127, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: targetInitialHits
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1172281106}
+    - target: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: damagePerItem
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: numberOfItems
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: damageOnCompletion
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4201,6 +4283,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f54abecf8424d7db4c09f785bb0266, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoryMinigameController
+--- !u!114 &5674734029490929983 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7658193055363775914, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+  m_PrefabInstance: {fileID: 5674734029490929981}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60be4054c708f484d9a82ea9ef0cf27d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorMinigameController
 --- !u!1001 &6663373829120507225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4217,6 +4310,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1de600ed4b3ac5f43bd99e293b119284, type: 2}
+    - target: {fileID: 1027368957215705957, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1027368957215705957, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.297
+      objectReference: {fileID: 0}
+    - target: {fileID: 1027368957215705957, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.254
+      objectReference: {fileID: 0}
     - target: {fileID: 1113176549176031466, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -4311,7 +4416,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4257131148022820806, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.33
+      value: -6.82
       objectReference: {fileID: 0}
     - target: {fileID: 4257131148022820806, guid: 59bd9bf7b5648bd41b65dbd6f83cbfe9, type: 3}
       propertyPath: m_LocalRotation.w

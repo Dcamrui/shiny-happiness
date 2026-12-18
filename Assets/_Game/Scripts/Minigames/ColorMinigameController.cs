@@ -13,7 +13,7 @@ public class ColorMinigameController : MonoBehaviour
 
     [Header("Game Settings")]
     [SerializeField] private int numberOfItems = 5;
-    [SerializeField] private int damagePerItem = 10;
+    [SerializeField] private int damageOnCompletion = 30;
     [SerializeField] private EnemyHealth enemyHealth;
 
     private bool targetIsBlue;
@@ -35,7 +35,7 @@ public class ColorMinigameController : MonoBehaviour
 
         instructionText.text = targetIsBlue
             ? "¡CAMBIA TODOS A AZUL!"
-            : "¡CAMBIA TODOS A NARANJA!";
+            : "¡CAMBIA TODOS A AMARILLO!";
 
         colorPanel.SetActive(true);
 
@@ -49,7 +49,8 @@ public class ColorMinigameController : MonoBehaviour
         for (int i = 0; i < numberOfItems; i++)
         {
             ColorItem item = Instantiate(
-                itemPrefab, colorsContainer
+                itemPrefab,
+                colorsContainer
             );
 
             // Seleccionar el color inicial aleatoriamente.
@@ -85,13 +86,8 @@ public class ColorMinigameController : MonoBehaviour
             item.Lock();
             correctItems++;
 
-            if (enemyHealth != null)
-            {
-                enemyHealth.TakeDamage(damagePerItem);
-            }
-
-            if (correctItems >= numberOfItems ||
-                (enemyHealth != null && enemyHealth.IsDead))
+            // Comprobar si todos los objetivos están correctos.
+            if (correctItems >= numberOfItems)
             {
                 isPlaying = false;
                 StartCoroutine(FinishWithDelay());
@@ -102,6 +98,17 @@ public class ColorMinigameController : MonoBehaviour
     private IEnumerator FinishWithDelay()
     {
         yield return new WaitForSecondsRealtime(0.5f);
+
+        // Aplicar daño una única vez al completar el minijuego.
+        if (enemyHealth != null && !enemyHealth.IsDead)
+        {
+            enemyHealth.TakeDamage(damageOnCompletion);
+
+            Debug.Log(
+                "Minijuego completado. Daño aplicado: " +
+                damageOnCompletion
+            );
+        }
 
         Action callback = onFinished;
 
@@ -118,12 +125,16 @@ public class ColorMinigameController : MonoBehaviour
         correctItems = 0;
         onFinished = null;
 
-        foreach (Transform child in colorsContainer)
+        if (colorsContainer != null)
         {
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
+            foreach (Transform child in colorsContainer)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
         }
 
-        colorPanel.SetActive(false);
+        if (colorPanel != null)
+            colorPanel.SetActive(false);
     }
 }

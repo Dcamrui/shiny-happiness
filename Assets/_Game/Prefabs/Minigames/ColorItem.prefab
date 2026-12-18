@@ -135,5 +135,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorItem
   itemImage: {fileID: 4865430514841102761}
   itemButton: {fileID: 8923087686681662869}
-  blueSprite: {fileID: 21300000, guid: 1ac68adb5371f4a9586645a736142408, type: 3}
-  orangeSprite: {fileID: 21300000, guid: 0e7844edf19374f07843001e5509a11d, type: 3}
+  blueSprite: {fileID: 21300000, guid: c8303b4c53eaffb40954d2cc2489973b, type: 3}
+  orangeSprite: {fileID: 21300000, guid: 61922a9b8a478024bb0168bf4438dfe2, type: 3}

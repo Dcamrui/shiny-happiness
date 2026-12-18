@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -19,10 +20,9 @@ public class GameManager : MonoBehaviour
     [Header("Minigames")]
     [SerializeField] private AttackMinigameController attackMinigame;
     [SerializeField] private BreakoutMinigameController breakoutMinigame;
-
     [SerializeField] private MemoryMinigameController memoryMinigame;
-
     [SerializeField] private ColorMinigameController colorMinigame;
+    [SerializeField] private MovingTargetMinigameController movingTargetMinigame;
 
     private int selectedMinigame = -1;
 
@@ -38,8 +38,6 @@ public class GameManager : MonoBehaviour
 
     private GamePhase currentPhase;
     private float survivalTimer;
-
-    private bool breakoutSelected;
 
     private void Start()
     {
@@ -116,14 +114,17 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("¡Comienza la fase de ataque!");
 
+        // Número de minijuegos disponibles.
+        int totalMinigames = movingTargetMinigame != null ? 5 : 4;
+
         // Elegir el minijuego.
         if (chooseRandomMinigame)
         {
-            selectedMinigame = Random.Range(0, 4);
+            selectedMinigame = Random.Range(0, totalMinigames);
         }
         else
         {
-            selectedMinigame = (selectedMinigame + 1) % 4;
+            selectedMinigame = (selectedMinigame + 1) % totalMinigames;
         }
 
         switch (selectedMinigame)
@@ -142,9 +143,15 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Minijuego seleccionado: MEMORY");
                 memoryMinigame.StartMinigame(EndAttackPhase);
                 break;
+
             case 3:
                 Debug.Log("Minijuego seleccionado: COLORES");
                 colorMinigame.StartMinigame(EndAttackPhase);
+                break;
+
+            case 4:
+                Debug.Log("Minijuego seleccionado: OBJETIVO MÓVIL");
+                movingTargetMinigame.StartMinigame(EndAttackPhase);
                 break;
         }
     }
@@ -183,6 +190,9 @@ public class GameManager : MonoBehaviour
         memoryMinigame.CancelMinigame();
         colorMinigame.CancelMinigame();
 
+        if (movingTargetMinigame != null)
+            movingTargetMinigame.CancelMinigame();
+
         hudController.SetPhaseText("GAME OVER");
 
         Debug.Log("La partida ha terminado.");
@@ -202,6 +212,9 @@ public class GameManager : MonoBehaviour
         breakoutMinigame.CancelMinigame();
         memoryMinigame.CancelMinigame();
         colorMinigame.CancelMinigame();
+
+        if (movingTargetMinigame != null)
+            movingTargetMinigame.CancelMinigame();
 
         hudController.SetPhaseText("¡VICTORIA!");
 

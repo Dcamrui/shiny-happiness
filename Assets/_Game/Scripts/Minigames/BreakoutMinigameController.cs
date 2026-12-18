@@ -1,4 +1,4 @@
-using System.Collections;
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -56,8 +56,8 @@ public class BreakoutMinigameController : MonoBehaviour
     [SerializeField] private float targetAppearanceDelay = 1f;
 
     [Header("Target Health")]
-    [SerializeField] private int targetInitialHits = 5;
-    [SerializeField] private int enemyDamage = 10;
+    [SerializeField] private int targetInitialHits = 3;
+    [SerializeField] private int enemyDamage = 25;
 
     private readonly List<RectTransform> remainingBlocks =
         new List<RectTransform>();
@@ -96,42 +96,12 @@ public class BreakoutMinigameController : MonoBehaviour
     private float BottomLimit =>
         playArea.rect.yMin - ballRadius;
 
-    [Header("Target Impact Animation")]
-    [SerializeField] private float targetImpactScale = 1.5f;
-    [SerializeField] private float targetImpactDuration = 0.3f;
-
-    private Vector3 originalTargetScale;
-    private Coroutine targetImpactCoroutine;
-
-    private IEnumerator AnimateTargetImpact()
-    {
-        target.localScale = originalTargetScale * targetImpactScale;
-
-        float elapsed = 0f;
-
-        while (elapsed < targetImpactDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-
-            target.localScale = Vector3.Lerp(
-                originalTargetScale * targetImpactScale,
-                originalTargetScale,
-                elapsed / targetImpactDuration
-            );
-
-            yield return null;
-        }
-
-        target.localScale = originalTargetScale;
-        targetImpactCoroutine = null;
-    }
     // --------------------------------------------------
     // INICIO
     // --------------------------------------------------
 
     private void Awake()
     {
-        originalTargetScale = target.localScale;
         if (breakoutPanel != null)
             breakoutPanel.SetActive(false);
 
@@ -387,10 +357,14 @@ public class BreakoutMinigameController : MonoBehaviour
             CheckBlockCollision();
             CheckPaddleCollision();
 
-            // La bola ha caído por debajo de la zona de juego.
+            // La bola ha caído: volver a colocarla sobre la barra.
             if (ballPosition.y < BottomLimit)
             {
-                FinishMinigame(false);
+                ResetBall();
+
+                if (instructionsText != null)
+                    instructionsText.text = "PULSA ESPACIO PARA LANZAR";
+
                 return;
             }
         }
@@ -453,21 +427,6 @@ public class BreakoutMinigameController : MonoBehaviour
 
         targetHits = Mathf.Max(0, targetHits - 1);
 
-        if (targetImpactCoroutine != null)
-        {
-            StopCoroutine(targetImpactCoroutine);
-        }
-
-        targetImpactCoroutine = StartCoroutine(
-            AnimateTargetImpact()
-        );
-
-        if (enemyHealth != null)
-        {
-            enemyHealth.TakeDamage(enemyDamage);
-        }
-
-        // Calcular dirección de rebote.
         Vector2 normal = (
             ballPosition - target.anchoredPosition
         ).normalized;
@@ -501,13 +460,6 @@ public class BreakoutMinigameController : MonoBehaviour
 
     private void ResetTarget()
     {
-        if (targetImpactCoroutine != null)
-        {
-            StopCoroutine(targetImpactCoroutine);
-            targetImpactCoroutine = null;
-        }
-
-        target.localScale = originalTargetScale;
         targetHits = Mathf.Max(1, targetInitialHits);
 
         targetCanBeHit = true;
@@ -737,6 +689,9 @@ public class BreakoutMinigameController : MonoBehaviour
         impactDisplayTimer = 0f;
         impactActive = false;
 
+        // Permitir volver a golpear el objetivo.
+        targetCanBeHit = true;
+
         UpdateBallSprite();
     }
 
@@ -775,17 +730,17 @@ public class BreakoutMinigameController : MonoBehaviour
         if (targetDestroyed)
         {
             Debug.Log("¡Objetivo destruido!");
+
+            if (enemyHealth != null)
+                enemyHealth.TakeDamage(enemyDamage);
         }
         else
         {
-            Debug.Log(
-                "Minijuego fallido: la bola ha caído."
-            );
+            Debug.Log("Minijuego fallido.");
         }
 
         breakoutPanel.SetActive(false);
 
-        // Reanudar el juego principal.
         Time.timeScale = 1f;
 
         Action callback = onCompleted;
@@ -812,7 +767,6 @@ public class BreakoutMinigameController : MonoBehaviour
         if (breakoutPanel != null)
             breakoutPanel.SetActive(false);
 
-        // Evitar que el juego quede pausado.
         Time.timeScale = 1f;
     }
 }
