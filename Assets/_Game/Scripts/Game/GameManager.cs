@@ -1,4 +1,4 @@
-
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -35,6 +35,9 @@ public class GameManager : MonoBehaviour
 
     [Header("Minigame Selection")]
     [SerializeField] private bool chooseRandomMinigame = true;
+
+    [Header("Configuracion del nivel")]
+    [SerializeField] private int numeroNivel = 1;
 
     private GamePhase currentPhase;
     private float survivalTimer;
@@ -196,6 +199,11 @@ public class GameManager : MonoBehaviour
         hudController.SetPhaseText("GAME OVER");
 
         Debug.Log("La partida ha terminado.");
+
+        PlayerPrefs.SetInt("NivelActual", numeroNivel);
+        PlayerPrefs.Save();
+
+        TransicionEscenas.Cargar("Derrota");
     }
 
     private void WinGame()
@@ -219,7 +227,46 @@ public class GameManager : MonoBehaviour
         hudController.SetPhaseText("¡VICTORIA!");
 
         Debug.Log("¡HAS DERROTADO AL ENEMIGO!");
+
+        int nivelDesbloqueado = PlayerPrefs.GetInt("NivelDesbloqueado", 1);
+
+        int nuevoNivel = Mathf.Min(numeroNivel + 1, 3);
+
+        PlayerPrefs.SetInt("NivelDesbloqueado",
+            Mathf.Max(nivelDesbloqueado, nuevoNivel));
+
+        PlayerPrefs.SetInt("NivelActual", numeroNivel);
+        PlayerPrefs.Save();
+
+                if (numeroNivel == 3)
+        {
+            TransicionEscenas.Cargar("VictoriaFinal");
+        }
+        else
+        {
+            TransicionEscenas.Cargar("Victoria");
+        }
     }
+
+    #if UNITY_EDITOR
+
+    [ContextMenu("Prueba - Ganar nivel")]
+    private void ProbarVictoria()
+    {
+        if (!Application.isPlaying) return;
+
+        enemyHealth.TakeDamage(enemyHealth.MaxHealth);
+    }
+
+    [ContextMenu("Prueba - Perder nivel")]
+    private void ProbarDerrota()
+    {
+        if (!Application.isPlaying) return;
+
+        playerHealth.TakeDamage(playerHealth.MaxHealth);
+    }
+
+    #endif
 
     private void OnDestroy()
     {
