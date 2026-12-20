@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1082119980791696268}
   - component: {fileID: 4646916718527248537}
   - component: {fileID: 6460962965025899259}
+  - component: {fileID: 5881610059327366371}
   m_Layer: 0
   m_Name: BouncingProjectile
   m_TagString: Untagged
@@ -160,6 +161,20 @@ MonoBehaviour:
   projectileRadius: 0.25
   maxBounces: 10
   damage: 1
+--- !u!114 &5881610059327366371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526590850087070285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ebebb9610abb745bb8c2c826971ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 15
+  probabilidad: 0.3
 --- !u!1001 &4087072737262990064
 PrefabInstance:
   m_ObjectHideFlags: 0

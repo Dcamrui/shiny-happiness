@@ -123,12 +123,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 5046170990246658770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d23789d7f4fdfa14eb638dec34c17e50, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f0332273adb71044bf62cbbf3564edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoppingFallingProjectile
   fallSpeed: 12
   projectileRadius: 0.3
   damage: 1
+  sonarAlChocar: 1
+  sonidoChoque: 11
 --- !u!1001 &4454916944068732456
 PrefabInstance:
   m_ObjectHideFlags: 0

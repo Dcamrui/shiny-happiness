@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2782653805588016702
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5048898058048574203}
+  - component: {fileID: 5815980981875413077}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5048898058048574203
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782653805588016702}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.72891, y: -0.44, z: -3.00932}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5815980981875413077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782653805588016702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  sonidos:
+  - sonido: 0
+    clips:
+    - {fileID: 8300000, guid: 9b14bd81b14383d4b9f53c3bf8254995, type: 3}
+    - {fileID: 8300000, guid: 38590089bd168504ab2b16619c3225c5, type: 3}
+    - {fileID: 8300000, guid: 4d03ef1cb459b02479cff8926c485dab, type: 3}
+    volumen: 0
+  - sonido: 1
+    clips:
+    - {fileID: 8300000, guid: 8208538d007638e4ea15ac98ab414b74, type: 3}
+    volumen: 0
+  - sonido: 2
+    clips:
+    - {fileID: 8300000, guid: 0d6bf0eacdd578c49a9315ae3284e0dd, type: 3}
+    volumen: 0
+  - sonido: 3
+    clips:
+    - {fileID: 8300000, guid: 1e164e64b832b1642b1fcf3a61ed1396, type: 3}
+    volumen: 0
+  - sonido: 4
+    clips:
+    - {fileID: 8300000, guid: 2e12560f584fc044ca35e48bec1a5652, type: 3}
+    volumen: 0
+  - sonido: 5
+    clips:
+    - {fileID: 8300000, guid: f4592784a93cc1048a20af7871b78f58, type: 3}
+    volumen: 0
+  - sonido: 6
+    clips:
+    - {fileID: 8300000, guid: 246a40a694b2bcb48b7d3c94392b0e16, type: 3}
+    - {fileID: 8300000, guid: 4a059f1b378026c4d873482f06a63f50, type: 3}
+    volumen: 0
+  - sonido: 7
+    clips:
+    - {fileID: 8300000, guid: d82f6210ea5badd46af4347e159066f9, type: 3}
+    - {fileID: 8300000, guid: 8bccb80bf73c8e043b9e41f04e7309ff, type: 3}
+    volumen: 0
+  - sonido: 8
+    clips:
+    - {fileID: 8300000, guid: e53d99a4c5605e34baf4428cbcd5a919, type: 3}
+    volumen: 0
+  - sonido: 9
+    clips:
+    - {fileID: 8300000, guid: 15e284cfbec0cdf4d80426c63681e4bf, type: 3}
+    volumen: 0
+  - sonido: 10
+    clips:
+    - {fileID: 8300000, guid: 1e683688b6a01974280ac2e8f15138bc, type: 3}
+    volumen: 0
+  - sonido: 11
+    clips:
+    - {fileID: 8300000, guid: f0690e26c109ddc4fa176ec73287d0f1, type: 3}
+    volumen: 0
+  - sonido: 12
+    clips:
+    - {fileID: 8300000, guid: afa5d13a8d65ce247bbd90ab89eb990d, type: 3}
+    volumen: 0
+  - sonido: 13
+    clips:
+    - {fileID: 8300000, guid: a690b4c353638e747a84bde723430a0a, type: 3}
+    volumen: 0
+  - sonido: 14
+    clips:
+    - {fileID: 8300000, guid: 93233afee0d741249af0cc3f8cf9f35a, type: 3}
+    volumen: 0
+  - sonido: 15
+    clips:
+    - {fileID: 8300000, guid: b7dfeb9ef14d20a47accdfc3403979cf, type: 3}
+    - {fileID: 8300000, guid: b337430a4c05df54682fc99f012cb72a, type: 3}
+    - {fileID: 8300000, guid: 657a29f793bb5ce46b575673619dffa6, type: 3}
+    volumen: 0
+  musicas: []
+  volumenMusica: 0.5
+  sonidoEnTodosLosBotones: 1
+  sonidoAlCambiarEscena: 1

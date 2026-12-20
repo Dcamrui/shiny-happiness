@@ -4,37 +4,6 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes:
-  - enabled: 1
-    path: Assets/_Game/Scenes/Escena inicial.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/_Game/Scenes/MenuPrincipal.unity
-    guid: d549810186f0dfd43825c92e36ebffd5
-  - enabled: 1
-    path: Assets/_Game/Scenes/Jefe 1.unity
-    guid: 962b74eba978f684b8eeacc7a60541a3
-  - enabled: 1
-    path: Assets/_Game/Scenes/Jefe 2.unity
-    guid: d966bd370d0de934c9d4a7b567af33f4
-  - enabled: 1
-    path: Assets/_Game/Scenes/Jefe 3.unity
-    guid: e607e52da78c2cd42b60a014977175f7
-  - enabled: 1
-    path: Assets/_Game/Scenes/Menu ajustes.unity
-    guid: df6b0b6f6c352904bba121faf1f9d4d0
-  - enabled: 1
-    path: Assets/_Game/Scenes/Victoria.unity
-    guid: 08b8ee91a2569434c8873b75c09efb92
-  - enabled: 1
-    path: Assets/_Game/Scenes/Derrota.unity
-    guid: 2e142f095a383457d9aa0a30f1a069ef
-  - enabled: 1
-    path: Assets/_Game/Scenes/VictoriaFinal.unity
-    guid: 0ea41920cd57d4a7d898985dae2f00b1
-  - enabled: 1
-    path: Assets/_Game/Scenes/Final.unity
-    guid: a78949572aee24a16ab955f86873c39b
-  m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_Scenes: []
+  m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

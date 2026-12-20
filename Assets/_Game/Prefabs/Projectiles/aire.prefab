@@ -86,6 +86,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 73333d5afa8786446a4f7fdbd659da87, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7671994603679522666}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 73333d5afa8786446a4f7fdbd659da87, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8295289192564333367}
   m_SourcePrefab: {fileID: 100100000, guid: 73333d5afa8786446a4f7fdbd659da87, type: 3}
 --- !u!1 &5437005384006713099 stripped
 GameObject:
@@ -177,3 +180,17 @@ MonoBehaviour:
   speed: 8
   lifetime: 8
   damage: 1
+--- !u!114 &8295289192564333367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5437005384006713099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ebebb9610abb745bb8c2c826971ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 12
+  probabilidad: 1
