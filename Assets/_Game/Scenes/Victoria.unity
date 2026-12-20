@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 330147234}
   - component: {fileID: 330147233}
   - component: {fileID: 330147232}
+  - component: {fileID: 330147235}
   m_Layer: 5
   m_Name: ChillyVictoria
   m_TagString: Untagged
@@ -208,6 +209,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330147230}
   m_CullTransparentMesh: 1
+--- !u!114 &330147235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330147230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fb53920be4ad2f40b635570105b3a25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacionChilly
+  tipo: 0
+  estrella: {fileID: 21300000, guid: 5294ad3426eb4a14985602599c417e30, type: 3}
+  tamanoEstrella: 40
+  duracionSalto: 0.9
+  alturaSalto: 0.35
+  vueltaCadaNSaltos: 3
+  estrellasPorAterrizaje: 5
+  alturaCaida: 1.2
+  duracionCaida: 0.5
+  inclinacion: -14
+  colorDerrota: {r: 0.75, g: 0.8, b: 1, a: 1}
+  estrellasMareo: 3
 --- !u!1 &351202956
 GameObject:
   m_ObjectHideFlags: 0
