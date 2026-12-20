@@ -420,6 +420,7 @@ GameObject:
   - component: {fileID: 100905084}
   - component: {fileID: 100905083}
   - component: {fileID: 100905082}
+  - component: {fileID: 100905085}
   m_Layer: 0
   m_Name: PlayerModel
   m_TagString: Untagged
@@ -522,6 +523,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100905080}
   m_Mesh: {fileID: -8870886256725475529, guid: a116aa7afcc68c44a871612181cb8cb9, type: 3}
+--- !u!114 &100905085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100905080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd740da4ba409a41b8c01b5198358f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AspectoPersonaje3D
+  rendererChilly: {fileID: 0}
 --- !u!4 &101847917 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5a1c6d001c9907240871e68630a121b5, type: 3}
@@ -6254,6 +6268,7 @@ MonoBehaviour:
   cameraTransform: {fileID: 742867088}
   jumpHeight: 2
   gravity: -20
+  tiempoMinimoEnAire: 0.2
 --- !u!114 &2137814356
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b05bd5c7cfd8a499830a9a96b2594f, type: 3}
+  m_Name: CatalogoPersonajes
+  m_EditorClassIdentifier: Assembly-CSharp::CatalogoPersonajes
+  personajes:
+  - nombre: Chilly Verde
+    sprite: {fileID: 21300000, guid: 663bc648f4beaf248b8f1ce3b75b1552, type: 3}
+    textura3D: {fileID: 2800000, guid: 7db83111ab612e246aefe8e114519fbd, type: 3}
+  - nombre: Chilly Azul
+    sprite: {fileID: 21300000, guid: 9e6cc1694604fc741ad2afff4594c964, type: 3}
+    textura3D: {fileID: 2800000, guid: 667a065b5542a2044ac40368e2cd8ea9, type: 3}
+  - nombre: Chilly Rosa
+    sprite: {fileID: 21300000, guid: 7417ce03b2a03cd47be0625f4abb1aa1, type: 3}
+    textura3D: {fileID: 2800000, guid: c3f031bac7c841744a4fee312c35a3b8, type: 3}
+  - nombre: Chilly Rojo
+    sprite: {fileID: 21300000, guid: 6060ae9551ea6b74f89aab0ab854da0b, type: 3}
+    textura3D: {fileID: 2800000, guid: 89bedda3e120b4541ad208945aeb92c4, type: 3}
+  - nombre: Chilly Morado
+    sprite: {fileID: 21300000, guid: 2edcaf891d12be048bb1542a12ca3810, type: 3}
+    textura3D: {fileID: 2800000, guid: d9047dfc55df96f43b59ef4644345be8, type: 3}
