@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Escena inicial.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/_Game/Scenes/Historieta.unity
+    guid: 936e7c92c1dfd6f4683f92dc85c3fab8
+  - enabled: 1
     path: Assets/_Game/Scenes/MenuPrincipal.unity
     guid: d549810186f0dfd43825c92e36ebffd5
   - enabled: 1
