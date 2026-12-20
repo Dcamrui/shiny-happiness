@@ -4181,9 +4181,9 @@ MonoBehaviour:
   targetButton: {fileID: 159083975}
   counterText: {fileID: 0}
   instructionText: {fileID: 0}
-  requiredClicks: 1
+  requiredClicks: 8
   enemyDamage: 1
-  movementSpeed: 200
+  movementSpeed: 350
   aceleracionPorClic: 0.08
   escalaGolpe: 0.8
   duracionGolpe: 0.12

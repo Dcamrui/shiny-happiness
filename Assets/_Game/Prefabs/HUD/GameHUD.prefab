@@ -1541,12 +1541,12 @@ RectTransform:
   m_Children:
   - {fileID: 1412698051422497753}
   - {fileID: 1318052149743888845}
+  - {fileID: 1412985816390054658}
+  - {fileID: 4132815511068640668}
   - {fileID: 4304969307345579936}
   - {fileID: 3119423818042485690}
   - {fileID: 3056174507109984144}
   - {fileID: 4033797567062620603}
-  - {fileID: 1412985816390054658}
-  - {fileID: 4132815511068640668}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1748,7 +1748,7 @@ MonoBehaviour:
   targetNormalSprite: {fileID: 21300000, guid: 40b4cbfa7be212640a9fb6c48a0e29ea, type: 3}
   targetDamagedSprite: {fileID: 21300000, guid: 11f189b746f114e4db2a1fd879a46f1e, type: 3}
   paddleSpeed: 240
-  paddleStartY: -200
+  paddleStartY: -160
   ballSpeed: 200
   launchAngle: 0.25
   ballHitboxScale: 0.5
