@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2517936142871743273}
   - component: {fileID: 4866460363768172003}
   - component: {fileID: 7035055083748310535}
+  - component: {fileID: 9208240083014045026}
   m_Layer: 0
   m_Name: FallingProjectile
   m_TagString: Untagged
@@ -122,7 +123,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5046170990246658770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3576d7cb9981194daa63bc58a22f442, type: 3}
+  m_Script: {fileID: 11500000, guid: be6c0902cf71b2541a5f11af7d8f00e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingProjectile
   fallSpeed: 12
@@ -130,3 +131,17 @@ MonoBehaviour:
   damage: 1
   sonarAlChocar: 1
   sonidoChoque: 10
+--- !u!114 &9208240083014045026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5046170990246658770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 9
+  probabilidad: 1
