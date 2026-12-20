@@ -4264,6 +4264,10 @@ PrefabInstance:
       propertyPath: 'frontSprites.Array.data[9]'
       value: 
       objectReference: {fileID: 21300000, guid: a90b43f9e98c28b498bc3686649ba68b, type: 3}
+    - target: {fileID: 3016392713089533426, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b33f6b87c3f480945a7d80cbbb2b1ea6, type: 3}
     - target: {fileID: 3710050172176513154, guid: dd251e2c62444d74a953c0d2c2ba3b61, type: 3}
       propertyPath: m_Pivot.x
       value: 0
