@@ -118,7 +118,7 @@ MonoBehaviour:
   - escena: Escena inicial
     musica: {fileID: 8300000, guid: 04d0e9fe3043ed448909bbeaf32aa7ce, type: 3}
   - escena: Historieta
-    musica: {fileID: 8300000, guid: 0bf85a8d4fcd2ea48b185209657760e7, type: 3}
+    musica: {fileID: 8300000, guid: 34b9bb0147cac5d43a17020ccd805b06, type: 3}
   - escena: MenuPrincipal
     musica: {fileID: 8300000, guid: 0e7d14e2824a6544babd26df9e7c19ac, type: 3}
   - escena: Menu ajustes
@@ -136,7 +136,7 @@ MonoBehaviour:
   - escena: Derrota
     musica: {fileID: 8300000, guid: 8488513e46fa12646a6096d54e881752, type: 3}
   - escena: Final
-    musica: {fileID: 8300000, guid: 34b9bb0147cac5d43a17020ccd805b06, type: 3}
+    musica: {fileID: 8300000, guid: 0bf85a8d4fcd2ea48b185209657760e7, type: 3}
   volumenMusica: 0.5
   sonidoEnTodosLosBotones: 1
   sonidoAlCambiarEscena: 1

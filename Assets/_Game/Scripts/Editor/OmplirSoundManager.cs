@@ -36,7 +36,7 @@ public static class OmplirSoundManager
     private static readonly (string escena, string clip)[] MUSICAS =
     {
         ("Escena inicial", "titulo"),
-        ("Historieta",     "intro_inicio"),
+        ("Historieta",     "intro_resto" ),
         ("MenuPrincipal",  "seleccion_op1"),
         ("Menu ajustes",   "ajustes_op1"),
         ("Jefe 1",         "jefe1_op1"),
@@ -45,7 +45,7 @@ public static class OmplirSoundManager
         ("Victoria",       "victoria"),
         ("VictoriaFinal",  "victoria"),
         ("Derrota",        "derrota"),
-        ("Final",          "intro_resto"),
+        ("Final",          "intro_inicio"),
     };
 
     [MenuItem("Canvas Revenge/Omplir SoundManager")]
