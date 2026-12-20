@@ -574,7 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64dbea71826b54968b129f97e11b13ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InicioController
-  escenaDestino: MenuPrincipal
+  escenaDestino: Historieta
 --- !u!114 &796475996
 MonoBehaviour:
   m_ObjectHideFlags: 0
