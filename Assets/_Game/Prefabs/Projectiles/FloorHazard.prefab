@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 459694617715838029}
   - component: {fileID: 3083441737946193710}
   - component: {fileID: 1515141749150893593}
+  - component: {fileID: 5746921440327959599}
   m_Layer: 0
   m_Name: FloorHazard
   m_TagString: Untagged
@@ -209,5 +210,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorHazard
   hazardVisual: {fileID: 3206211462578829016}
+  warningDuration: 2
+  blinkCount: 4
   damage: 1
   damageInterval: 1.5
+--- !u!114 &5746921440327959599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210120262987596852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 13
+  probabilidad: 1

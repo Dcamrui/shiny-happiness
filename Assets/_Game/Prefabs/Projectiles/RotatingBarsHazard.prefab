@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7191839285913938887}
   - component: {fileID: 8912292262020161614}
   - component: {fileID: 6604644516712081104}
+  - component: {fileID: 6041239727509200637}
   m_Layer: 0
   m_Name: RotatingBarsHazard
   m_TagString: Untagged
@@ -88,6 +89,20 @@ MonoBehaviour:
   rotationSpeed: 75
   rotations: 1
   damage: 1
+--- !u!114 &6041239727509200637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464281308367059060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 14
+  probabilidad: 1
 --- !u!1 &7200600386962086149
 GameObject:
   m_ObjectHideFlags: 0

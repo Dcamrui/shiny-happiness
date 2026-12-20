@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2517936142871743273}
   - component: {fileID: 4866460363768172003}
   - component: {fileID: 8838259729813296112}
+  - component: {fileID: 7095420417834727690}
   m_Layer: 0
   m_Name: StoppingFallingProjectile
   m_TagString: Untagged
@@ -123,7 +124,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5046170990246658770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f0332273adb71044bf62cbbf3564edc, type: 3}
+  m_Script: {fileID: 11500000, guid: d23789d7f4fdfa14eb638dec34c17e50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoppingFallingProjectile
   fallSpeed: 12
@@ -131,6 +132,20 @@ MonoBehaviour:
   damage: 1
   sonarAlChocar: 1
   sonidoChoque: 11
+--- !u!114 &7095420417834727690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5046170990246658770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoAlAparecer
+  sonido: 9
+  probabilidad: 1
 --- !u!1001 &4454916944068732456
 PrefabInstance:
   m_ObjectHideFlags: 0
