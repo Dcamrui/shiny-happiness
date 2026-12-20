@@ -9,6 +9,10 @@ public class FallingProjectile : MonoBehaviour
     [SerializeField] private float projectileRadius = 0.3f;
     [SerializeField] private int damage = 1;
 
+    [Header("Sonido")]
+    [SerializeField] private bool sonarAlChocar = true;
+    [SerializeField] private Sonido sonidoChoque = Sonido.ManzanaChoca;
+
     private float groundY;
     private GameObject landingShadow;
     private bool initialized;
@@ -68,6 +72,9 @@ public class FallingProjectile : MonoBehaviour
             return;
 
         impacted = true;
+
+        if (sonarAlChocar)
+            SoundManager.Reproducir(sonidoChoque);
 
         if (landingShadow != null)
         {

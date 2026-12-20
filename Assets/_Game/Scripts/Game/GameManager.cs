@@ -86,7 +86,7 @@ public class GameManager : MonoBehaviour
         fallingSpawner.SetSpawningEnabled(true);
         crossingSpawner.SetSpawningEnabled(true);
 
-        hudController.SetPhaseText("FASE: SUPERVIVENCIA");
+        hudController.SetPhaseText("¡ESQUIVA LOS ATAQUES!");
 
         Debug.Log("Comienza la fase de supervivencia.");
     }
@@ -113,8 +113,6 @@ public class GameManager : MonoBehaviour
         // Congelar el entorno 3D.
         Time.timeScale = 0f;
 
-        hudController.SetPhaseText("FASE DE ATAQUE");
-
         Debug.Log("¡Comienza la fase de ataque!");
 
         // Número de minijuegos disponibles.
@@ -134,26 +132,31 @@ public class GameManager : MonoBehaviour
         {
             case 0:
                 Debug.Log("Minijuego seleccionado: OBJETIVOS");
+                hudController.SetPhaseText("¡TOCA A PARA MATTER 5 VECES!");
                 attackMinigame.StartMinigame(EndAttackPhase);
                 break;
 
             case 1:
                 Debug.Log("Minijuego seleccionado: BREAKOUT");
+                hudController.SetPhaseText("¡HAZ REBOTAR A WADDLE DEE HASTA PARA MATTER!");
                 breakoutMinigame.StartMinigame(EndAttackPhase);
                 break;
 
             case 2:
                 Debug.Log("Minijuego seleccionado: MEMORY");
+                hudController.SetPhaseText("¡ENCUENTRA LAS PAREJAS!");
                 memoryMinigame.StartMinigame(EndAttackPhase);
                 break;
 
             case 3:
                 Debug.Log("Minijuego seleccionado: COLORES");
+                hudController.SetPhaseText("¡CAMBIA LOS KIRBYS DE COLOR!");
                 colorMinigame.StartMinigame(EndAttackPhase);
                 break;
 
             case 4:
                 Debug.Log("Minijuego seleccionado: OBJETIVO MÓVIL");
+                hudController.SetPhaseText("¡ATRAPA EL ALMA DE DRAWCIA!");
                 movingTargetMinigame.StartMinigame(EndAttackPhase);
                 break;
         }
@@ -227,6 +230,7 @@ public class GameManager : MonoBehaviour
         hudController.SetPhaseText("¡VICTORIA!");
 
         Debug.Log("¡HAS DERROTADO AL ENEMIGO!");
+        SoundManager.Reproducir(Sonido.JefeDerrotado);
 
         int nivelDesbloqueado = PlayerPrefs.GetInt("NivelDesbloqueado", 1);
 

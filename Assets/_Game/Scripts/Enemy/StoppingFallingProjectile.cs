@@ -10,6 +10,10 @@ public class StoppingFallingProjectile : MonoBehaviour
     [Header("Damage")]
     [SerializeField] private int damage = 1;
 
+    [Header("Sonido")]
+    [SerializeField] private bool sonarAlChocar = true;
+    [SerializeField] private Sonido sonidoChoque = Sonido.BolaPinchosChoca;
+
     private float groundY;
     private GameObject landingShadow;
 
@@ -40,6 +44,9 @@ public class StoppingFallingProjectile : MonoBehaviour
     private void Land()
     {
         hasLanded = true;
+
+        if (sonarAlChocar)
+            SoundManager.Reproducir(sonidoChoque);
 
         // Ajustar la posición para que quede apoyado en el suelo.
         Vector3 position = transform.position;

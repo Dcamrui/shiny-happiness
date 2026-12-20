@@ -443,6 +443,7 @@ public class BreakoutMinigameController : MonoBehaviour
         ) * ballSpeed;
 
         RegisterImpact();
+        SoundManager.Reproducir(Sonido.ObjetivoMinijuego);
 
         // Programar cambio de apariencia del objetivo.
         targetTimer = targetAppearanceDelay;

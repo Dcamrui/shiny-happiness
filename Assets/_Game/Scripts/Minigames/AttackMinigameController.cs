@@ -81,6 +81,7 @@ public class AttackMinigameController : MonoBehaviour
     private void OnTargetClicked()
     {
         targetsHit++;
+        SoundManager.Reproducir(Sonido.ObjetivoMinijuego);
 
         if (enemyHealth != null)
         {

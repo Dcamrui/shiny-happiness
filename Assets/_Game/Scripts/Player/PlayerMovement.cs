@@ -19,8 +19,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpHeight = 2f;
     [SerializeField] private float gravity = -20f;
 
+    [Header("Sonido")]
+    [Tooltip("Segundos en el aire para que suene el aterrizaje.")]
+    [SerializeField] private float tiempoMinimoEnAire = 0.2f;
+
     private CharacterController controller;
     private float verticalVelocity;
+    private float tiempoEnAire;
 
     private void Awake()
     {
@@ -36,6 +41,19 @@ public class PlayerMovement : MonoBehaviour
     {
         bool grounded = controller.isGrounded;
 
+        // Sonido de aterrizaje después de un salto o una caída.
+        if (grounded)
+        {
+            if (tiempoEnAire >= tiempoMinimoEnAire)
+                SoundManager.Reproducir(Sonido.Aterrizar);
+
+            tiempoEnAire = 0f;
+        }
+        else
+        {
+            tiempoEnAire += Time.deltaTime;
+        }
+
         if (grounded && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
@@ -44,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
         if (grounded && Input.GetKeyDown(KeyCode.Space))
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            SoundManager.Reproducir(Sonido.Salto);
         }
 
         verticalVelocity += gravity * Time.deltaTime;

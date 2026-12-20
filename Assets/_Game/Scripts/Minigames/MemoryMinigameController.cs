@@ -107,6 +107,7 @@ public class MemoryMinigameController : MonoBehaviour
             secondCard.Match();
 
             matchedPairs++;
+            SoundManager.Reproducir(Sonido.ObjetivoMinijuego);
 
             if (enemyHealth != null)
             {

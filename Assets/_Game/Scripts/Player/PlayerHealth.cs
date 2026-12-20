@@ -32,10 +32,19 @@ public class PlayerHealth : MonoBehaviour
         {
             Die();
         }
+        else if (currentHealth == 1)
+        {
+            SoundManager.Reproducir(Sonido.UnaVidaRestante);
+        }
+        else
+        {
+            SoundManager.Reproducir(Sonido.DanoJugador);
+        }
     }
 
     private void Die()
     {
         Debug.Log("GAME OVER");
+        SoundManager.Reproducir(Sonido.JugadorDerrotado);
     }
 }

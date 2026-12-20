@@ -85,6 +85,7 @@ public class ColorMinigameController : MonoBehaviour
         {
             item.Lock();
             correctItems++;
+            SoundManager.Reproducir(Sonido.ObjetivoMinijuego);
 
             // Comprobar si todos los objetivos están correctos.
             if (correctItems >= numberOfItems)

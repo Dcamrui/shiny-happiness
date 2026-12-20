@@ -15,9 +15,16 @@ public class MovingTargetMinigameController : MonoBehaviour
     [SerializeField] private TMP_Text instructionText;
 
     [Header("Game Settings")]
-    [SerializeField] private int requiredClicks = 10;
+    [SerializeField] private int requiredClicks = 8;
     [SerializeField] private int enemyDamage = 25;
-    [SerializeField] private float movementSpeed = 450f;
+    [SerializeField] private float movementSpeed = 350f;
+
+    [Tooltip("Cada clic acelera el alma este porcentaje (0.08 = +8%).")]
+    [SerializeField] private float aceleracionPorClic = 0.08f;
+
+    [Header("Efecto al acertar")]
+    [SerializeField] private float escalaGolpe = 0.8f;
+    [SerializeField] private float duracionGolpe = 0.12f;
 
     [Header("References")]
     [SerializeField] private EnemyHealth enemyHealth;
@@ -27,6 +34,9 @@ public class MovingTargetMinigameController : MonoBehaviour
 
     private int currentClicks;
     private bool isPlaying;
+    private float velocidadActual;
+    private float tiempoGolpe;
+    private Vector3 escalaOriginal = Vector3.one;
 
     private float halfTargetWidth;
     private float halfTargetHeight;
@@ -55,6 +65,9 @@ public class MovingTargetMinigameController : MonoBehaviour
         onCompleted = callback;
         currentClicks = 0;
         isPlaying = true;
+        velocidadActual = movementSpeed;
+        tiempoGolpe = 0f;
+        escalaOriginal = movingTarget.localScale;
 
         Time.timeScale = 0f;
 
@@ -93,6 +106,21 @@ public class MovingTargetMinigameController : MonoBehaviour
             return;
 
         MoveTarget();
+        AnimarGolpe();
+    }
+
+    private void AnimarGolpe()
+    {
+        if (tiempoGolpe <= 0f)
+            return;
+
+        tiempoGolpe -= Time.unscaledDeltaTime;
+
+        float k = Mathf.Clamp01(tiempoGolpe / duracionGolpe);
+        movingTarget.localScale = escalaOriginal * Mathf.Lerp(1f, escalaGolpe, k);
+
+        if (tiempoGolpe <= 0f)
+            movingTarget.localScale = escalaOriginal;
     }
 
     private void MoveTarget()
@@ -101,7 +129,7 @@ public class MovingTargetMinigameController : MonoBehaviour
 
         Vector2 position = movingTarget.anchoredPosition;
 
-        position += movementDirection * movementSpeed * dt;
+        position += movementDirection * velocidadActual * dt;
 
         float leftLimit = playArea.rect.xMin + halfTargetWidth;
         float rightLimit = playArea.rect.xMax - halfTargetWidth;
@@ -141,6 +169,14 @@ public class MovingTargetMinigameController : MonoBehaviour
             return;
 
         currentClicks++;
+        SoundManager.Reproducir(Sonido.ObjetivoMinijuego);
+
+        // Pequeño "golpe" visual y el alma se mueve más rápido.
+        tiempoGolpe = duracionGolpe;
+        velocidadActual *= 1f + aceleracionPorClic;
+
+        // Cambiar de dirección al azar para que sea menos predecible.
+        movementDirection = UnityEngine.Random.insideUnitCircle.normalized;
 
         if (counterText != null)
         {
@@ -158,6 +194,7 @@ public class MovingTargetMinigameController : MonoBehaviour
             return;
 
         isPlaying = false;
+        movingTarget.localScale = escalaOriginal;
 
         if (enemyHealth != null && !enemyHealth.IsDead)
         {
@@ -178,6 +215,9 @@ public class MovingTargetMinigameController : MonoBehaviour
     {
         isPlaying = false;
         onCompleted = null;
+
+        if (movingTarget != null)
+            movingTarget.localScale = escalaOriginal;
 
         if (minigamePanel != null)
             minigamePanel.SetActive(false);
