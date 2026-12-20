@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5048898058048574203}
-  - component: {fileID: 5815980981875413077}
+  - component: {fileID: 8250265261363763675}
   m_Layer: 0
   m_Name: SoundManager
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5815980981875413077
+--- !u!114 &8250265261363763675
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2782653805588016702}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcc578503b7b34c45abdcd44a296b760, type: 3}
+  m_Script: {fileID: 11500000, guid: 43ebebb9610abb745bb8c2c826971ba9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   sonidos:
@@ -50,72 +50,93 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 9b14bd81b14383d4b9f53c3bf8254995, type: 3}
     - {fileID: 8300000, guid: 38590089bd168504ab2b16619c3225c5, type: 3}
     - {fileID: 8300000, guid: 4d03ef1cb459b02479cff8926c485dab, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 1
     clips:
     - {fileID: 8300000, guid: 8208538d007638e4ea15ac98ab414b74, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 2
     clips:
     - {fileID: 8300000, guid: 0d6bf0eacdd578c49a9315ae3284e0dd, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 3
     clips:
     - {fileID: 8300000, guid: 1e164e64b832b1642b1fcf3a61ed1396, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 4
     clips:
     - {fileID: 8300000, guid: 2e12560f584fc044ca35e48bec1a5652, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 5
     clips:
     - {fileID: 8300000, guid: f4592784a93cc1048a20af7871b78f58, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 6
     clips:
     - {fileID: 8300000, guid: 246a40a694b2bcb48b7d3c94392b0e16, type: 3}
-    - {fileID: 8300000, guid: 4a059f1b378026c4d873482f06a63f50, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 7
     clips:
     - {fileID: 8300000, guid: d82f6210ea5badd46af4347e159066f9, type: 3}
     - {fileID: 8300000, guid: 8bccb80bf73c8e043b9e41f04e7309ff, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 8
     clips:
     - {fileID: 8300000, guid: e53d99a4c5605e34baf4428cbcd5a919, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 9
     clips:
     - {fileID: 8300000, guid: 15e284cfbec0cdf4d80426c63681e4bf, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 10
     clips:
     - {fileID: 8300000, guid: 1e683688b6a01974280ac2e8f15138bc, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 11
     clips:
     - {fileID: 8300000, guid: f0690e26c109ddc4fa176ec73287d0f1, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 12
     clips:
     - {fileID: 8300000, guid: afa5d13a8d65ce247bbd90ab89eb990d, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 13
     clips:
     - {fileID: 8300000, guid: a690b4c353638e747a84bde723430a0a, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 14
     clips:
     - {fileID: 8300000, guid: 93233afee0d741249af0cc3f8cf9f35a, type: 3}
-    volumen: 0
+    volumen: 1
   - sonido: 15
     clips:
     - {fileID: 8300000, guid: b7dfeb9ef14d20a47accdfc3403979cf, type: 3}
     - {fileID: 8300000, guid: b337430a4c05df54682fc99f012cb72a, type: 3}
     - {fileID: 8300000, guid: 657a29f793bb5ce46b575673619dffa6, type: 3}
-    volumen: 0
-  musicas: []
+    volumen: 1
+  musicas:
+  - escena: Escena inicial
+    musica: {fileID: 8300000, guid: 04d0e9fe3043ed448909bbeaf32aa7ce, type: 3}
+  - escena: Historieta
+    musica: {fileID: 8300000, guid: 0bf85a8d4fcd2ea48b185209657760e7, type: 3}
+  - escena: MenuPrincipal
+    musica: {fileID: 8300000, guid: 0e7d14e2824a6544babd26df9e7c19ac, type: 3}
+  - escena: Menu ajustes
+    musica: {fileID: 8300000, guid: 022cff79b6473db49a25ee9beb4e92e8, type: 3}
+  - escena: Jefe 1
+    musica: {fileID: 8300000, guid: 39ad916b3897d754a9163bc739beafd9, type: 3}
+  - escena: Jefe 2
+    musica: {fileID: 8300000, guid: 6385b1fbc97079d4a9c028667aae6c9d, type: 3}
+  - escena: Jefe 3
+    musica: {fileID: 8300000, guid: 520c451c9d3cef147a46ddb6c8e35c84, type: 3}
+  - escena: Victoria
+    musica: {fileID: 8300000, guid: 31936b378f03ae14c8cf75ab2994d6df, type: 3}
+  - escena: VictoriaFinal
+    musica: {fileID: 8300000, guid: 31936b378f03ae14c8cf75ab2994d6df, type: 3}
+  - escena: Derrota
+    musica: {fileID: 8300000, guid: 8488513e46fa12646a6096d54e881752, type: 3}
+  - escena: Final
+    musica: {fileID: 8300000, guid: 34b9bb0147cac5d43a17020ccd805b06, type: 3}
   volumenMusica: 0.5
   sonidoEnTodosLosBotones: 1
   sonidoAlCambiarEscena: 1

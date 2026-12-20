@@ -551,8 +551,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'TIEMPO: 00:00'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -688,8 +688,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'OBJETIVOS: 0 / 5'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1114,10 +1114,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameHUDController
   playerHealth: {fileID: 0}
   enemyHealth: {fileID: 0}
+  iconosVida: []
+  spriteVidaLlena: {fileID: 0}
+  spriteVidaVacia: {fileID: 0}
+  alphaVidaPerdida: 0.3
+  barraVidaEnemigo: {fileID: 0}
+  barraRetraso: {fileID: 0}
+  velocidadBarra: 1.5
+  velocidadRetraso: 0.4
+  usarGradiente: 0
+  colorSegunVida:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  timerText: {fileID: 2669288432551191220}
+  prefijoTiempo: 
+  phaseText: {fileID: 1012863652139436269}
   healthText: {fileID: 6040135427973655666}
   enemyHealthText: {fileID: 5741707953668362313}
-  timerText: {fileID: 2669288432551191220}
-  phaseText: {fileID: 1012863652139436269}
+  escalaGolpe: 1.4
+  duracionGolpe: 0.25
 --- !u!114 &4892437007363996798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1198,8 +1240,6 @@ MonoBehaviour:
   targetAppearanceDelay: 1
   targetInitialHits: 5
   enemyDamage: 10
-  targetImpactScale: 1.5
-  targetImpactDuration: 0.3
 --- !u!114 &282011289817063921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1242,7 +1282,7 @@ MonoBehaviour:
   itemPrefab: {fileID: -6632508090602940085, guid: b361b846e53894897829f8be3403b9d5, type: 3}
   instructionText: {fileID: 5940699961333804363}
   numberOfItems: 5
-  damagePerItem: 10
+  damageOnCompletion: 30
   enemyHealth: {fileID: 0}
 --- !u!1 &6770696623521471107
 GameObject:
@@ -1311,8 +1351,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'ENEMIGO: 100 / 100'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1617,8 +1657,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'VIDA: 3 / 3'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1754,8 +1794,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ataca al enemigo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1891,8 +1931,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'FASE: Supervivencia'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
+  m_sharedMaterial: {fileID: 9019142201790367513, guid: f870a43d7b2a0d943be3444cfa17b0d3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
